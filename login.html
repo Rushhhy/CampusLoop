@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Log in | CampusLoop</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/auth.js" type="module"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header"><a class="brand" href="index.html">Campus<span>Loop</span></a><nav aria-label="Main navigation"><a href="register.html">Create account</a></nav></header>
+  <main id="main" class="auth-main">
+    <p class="eyebrow">WELCOME BACK</p>
+    <h1>Pick up where you left off.</h1>
+    <p>Your contacts and next steps are waiting.</p>
+    <form id="auth-form" data-action="login" class="form-panel">
+      <label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" maxlength="254" required>
+      <label for="password">Password</label><input id="password" name="password" type="password" autocomplete="current-password" minlength="10" maxlength="128" required>
+      <p id="form-message" class="form-message" role="alert"></p>
+      <button class="button" type="submit">Log in</button>
+    </form>
+    <p>New to CampusLoop? <a href="register.html">Create an account</a>.</p>
+    <noscript>JavaScript is required to submit this form.</noscript>
+  </main>
+</body>
+</html>
