@@ -2,7 +2,7 @@
 
 - [ ] Complete team details in README.
 - [ ] Create GitHub repository and push local commits.
-- [ ] Build public homepage with workflow preview.
+- [x] Build public homepage with workflow preview (browser verification pending).
 - [ ] Build responsive, labeled registration and login forms.
 - [ ] Implement server-side validation and password hashing.
 - [ ] Implement login sessions, logout, and dashboard protection.

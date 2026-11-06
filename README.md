@@ -24,11 +24,21 @@ Stages: New, Contacted, Replied, Follow-up Due, Closed.
 
 ## Current status
 
-Repository scaffold only. The application has not been implemented yet.
+The public homepage and interactive contact preview are implemented. Search fictional contacts by name or organization and move them between stages. Preview changes are stored only in memory and reset on reload.
+
+Authentication, private contact storage, and the dashboard are not implemented yet.
 
 ## Setup and run
 
-Node.js is required. Run instructions will be added with the first runnable implementation.
+Open `index.html` in your browser for the current front-end preview. No installation is needed.
+
+The Node.js server and its run instructions will be added with authentication.
+
+## Files
+
+- `index.html`: page structure, navigation, and preview container
+- `css/styles.css`: colors, spacing, and responsive layouts
+- `js/preview.js`: fictional contact data, search, and stage changes using DOM events
 
 ## Development
 
