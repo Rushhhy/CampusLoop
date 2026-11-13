@@ -3,59 +3,38 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="CampusLoop helps students organize networking contacts and plan their next follow-up.">
-  <title>CampusLoop | Keep the conversation going</title>
+  <title>CampusLoop</title>
   <link rel="stylesheet" href="css/styles.css">
   <script src="js/preview.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header">
-    <a class="brand" href="index.html">Campus<span>Loop</span></a>
+  <header>
     <nav aria-label="Main navigation">
-      <a href="#how-it-works">How it works</a>
+      <a href="index.html">CampusLoop</a>
       <a href="login.html">Log in</a>
-      <a class="button button-small" href="register.html">Create account</a>
+      <a href="register.html">Create account</a>
     </nav>
   </header>
 
   <main id="main">
-    <section class="hero" aria-labelledby="hero-title">
-      <div>
-        <p class="eyebrow">FOR YOUR NEXT OPPORTUNITY</p>
-        <h1 id="hero-title">Good conversations deserve a follow-up.</h1>
-        <p class="intro">Met someone at a career fair, in class, or over coffee? Keep their details, remember the conversation, and plan your next step with CampusLoop.</p>
-        <a class="button" href="register.html">Start your contact list <span aria-hidden="true">&rarr;</span></a>
-        <a class="preview-link" href="#preview">Try the preview first</a>
-        <p class="hero-note">A personal networking organizer for students.</p>
-      </div>
-      <aside class="note-card" aria-label="Example follow-up note">
-        <p class="eyebrow">A LITTLE CONTEXT GOES A LONG WAY</p>
-        <h2>“Send Maya my portfolio.”</h2>
-        <p>Met at the campus career fair. Talked about summer internships and front-end projects.</p>
-        <div class="note-footer"><span class="tag">Next step</span><span>Follow up on Friday</span></div>
-        <p class="example-label">Illustrative contact note</p>
-      </aside>
+    <section>
+      <h1>CampusLoop</h1>
+      <p>Keep track of people you meet at school, career fairs, and networking events. Save notes about your conversations and choose when to follow up.</p>
     </section>
 
-    <section id="how-it-works" class="how-section" aria-labelledby="how-title">
-      <h2 id="how-title">Less scattered notes. More meaningful connections.</h2>
-      <ol class="steps">
-        <li><h3>Keep the context</h3><p>Record who you met, where you met, and what you discussed.</p></li>
-        <li><h3>Choose the next step</h3><p>Give each contact a relationship stage and a follow-up date.</p></li>
-        <li><h3>Keep things moving</h3><p>Find the right contact and update their stage as the conversation grows.</p></li>
-      </ol>
-    </section>
-
-    <section id="preview" class="preview-section" aria-labelledby="preview-title">
-      <div class="section-heading"><div><p class="eyebrow">TAKE A LOOK AROUND</p><h2 id="preview-title">Your network, one step at a time.</h2></div><span class="preview-badge">Interactive preview</span></div>
-      <p>Search the fictional contacts below or change a stage to see how the board works. Preview changes reset when you reload.</p>
-      <div class="search-row"><div><label for="contact-search">Find a contact</label><input id="contact-search" type="search" placeholder="Search name or organization" maxlength="100"></div><p id="result-count" role="status" aria-live="polite"></p></div>
-      <div id="contact-board" class="board"></div>
-      <p id="empty-message" hidden>No contacts match your search. Try another name or organization.</p>
-      <noscript><p>Enable JavaScript to use the interactive contact preview.</p></noscript>
+    <section id="preview">
+      <h2>Try the contact preview</h2>
+      <p>Search for a sample contact or change their stage. Preview changes reset when you reload.</p>
+      <label for="contact-search">Search by name or organization</label>
+      <input id="contact-search" type="search" maxlength="100">
+      <p id="result-count" role="status"></p>
+      <!-- JavaScript fills this container with the sample contacts. -->
+      <div id="contact-board"></div>
+      <p id="empty-message" hidden>No contacts match your search.</p>
+      <noscript><p>Enable JavaScript to use the preview.</p></noscript>
     </section>
   </main>
-  <footer><a class="brand" href="index.html">Campus<span>Loop</span></a><p>Keep the conversation going.</p><p>SOEN 287 &middot; Course project</p></footer>
+  <footer>SOEN 287 course project</footer>
 </body>
 </html>

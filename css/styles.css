@@ -1,125 +1,156 @@
-:root {
-  --ink: #203b33;
-  --muted: #56665f;
-  --green: #285c47;
-  --paper: #faf9f5;
-  --line: #d8dfd7;
+/* Shared layout for all four pages. */
+* {
+  box-sizing: border-box;
 }
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 24px; }
-body { margin: 0; background: var(--paper); color: var(--ink); font-family: Arial, Helvetica, sans-serif; line-height: 1.6; }
-a { color: inherit; text-underline-offset: 4px; }
-.site-header, main, footer { width: min(1160px, 90%); margin: auto; }
-.site-header { display: flex; justify-content: space-between; align-items: center; padding: 25px 0; border-bottom: 1px solid var(--line); gap: 20px; }
-.brand { font-size: 24px; font-weight: 800; text-decoration: none; letter-spacing: -1px; }
-.brand span { color: #617a4c; }
-nav { display: flex; align-items: center; gap: 26px; }
-nav > a { font-size: 14px; font-weight: 600; }
-.button { display: inline-block; padding: 13px 21px; background: var(--green); color: white; border-radius: 6px; text-decoration: none; font-weight: 600; }
-.button:hover { background: #1a4534; }
-.button-small { padding: 9px 16px; }
-.hero { display: grid; grid-template-columns: 1.3fr 1fr; gap: 80px; align-items: center; padding: 85px 0; }
-.eyebrow { font-size: 11px; font-weight: bold; letter-spacing: 1.7px; }
-h1 { font-family: Georgia, serif; font-size: clamp(36px, 4.4vw, 58px); line-height: 1.12; letter-spacing: -1.6px; margin: 18px 0 23px; font-weight: normal; }
-.intro { color: var(--muted); max-width: 540px; font-size: 17px; margin-bottom: 28px; }
-.hero-note, .example-label { color: var(--muted); font-size: 12px; }
-.note-card { background: #e8eddf; padding: 35px; border-radius: 10px; border: 1px solid #d0dac4; box-shadow: 8px 8px 0 #efeee6; }
-.note-card h2 { font-family: Georgia, serif; font-size: 30px; line-height: 1.3; font-weight: normal; }
-.note-card > p:not(.eyebrow) { color: #475647; }
-.note-footer { border-top: 1px solid #c6d1bc; padding-top: 20px; display: flex; align-items: center; flex-wrap: wrap; gap: 12px; font-size: 13px; }
-.tag, .preview-badge { border: 1px solid #b7c6ae; background: #f6f8f1; border-radius: 20px; padding: 4px 10px; font-size: 12px; white-space: nowrap; }
-h2 { font-size: 27px; line-height: 1.3; letter-spacing: -.6px; }
-.how-section { border-top: 1px solid var(--line); padding: 35px 0 45px; }
-.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; padding-left: 22px; }
-.steps li { padding-left: 5px; }
-h3 { font-size: 16px; margin-bottom: 6px; }
-.steps p { margin-top: 0; font-size: 14px; color: var(--muted); }
-.preview-section { padding: 35px 0 75px; border-top: 1px solid var(--line); }
-.section-heading { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
-.section-heading h2 { margin-top: 8px; }
-.preview-section > p { color: var(--muted); font-size: 14px; }
-.search-row { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin: 28px 0 20px; }
-.search-row > div { width: min(100%, 360px); }
-label { display: block; font-size: 13px; font-weight: bold; margin-bottom: 6px; }
-input, select { font: inherit; color: var(--ink); background: white; border: 1px solid #9ea9a1; border-radius: 5px; padding: 10px; width: 100%; }
-#result-count { font-size: 13px; color: var(--muted); }
-.board { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
-.board-column { background: #efefe9; border: 1px solid #e0e2d9; border-radius: 7px; padding: 12px; min-height: 230px; }
-.column-title { margin: 0 0 15px; font-size: 12px; display: flex; justify-content: space-between; gap: 4px; }
-.column-title span { color: var(--muted); }
-.contact-card { background: white; border: 1px solid var(--line); border-radius: 5px; padding: 12px; margin-bottom: 12px; overflow-wrap: anywhere; }
-.contact-card h4 { margin: 0; font-size: 14px; }
-.contact-card p { font-size: 12px; color: var(--muted); margin: 4px 0 13px; }
-.contact-card label { font-size: 11px; }
-.contact-card select { padding: 5px 2px; font-size: 11px; }
-.column-empty { color: var(--muted); font-size: 12px; }
-footer { border-top: 1px solid var(--line); padding: 28px 0; display: flex; justify-content: space-between; align-items: center; gap: 20px; }
-footer p { font-size: 12px; color: var(--muted); }
-:focus-visible { outline: 3px solid #ba641f; outline-offset: 4px; }
-.skip-link { position: absolute; left: 10px; top: -100px; padding: 10px; background: white; z-index: 1; }
-.skip-link:focus { top: 10px; }
-@media (max-width: 950px) {
-  .hero { gap: 35px; padding: 55px 0; }
-  .board { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}
-@media (max-width: 600px) {
-  .site-header { align-items: start; }
-  nav { flex-direction: column; gap: 10px; align-items: end; }
-  .hero { grid-template-columns: 1fr; gap: 25px; padding: 40px 0; }
-  .note-card { padding: 24px; }
-  .steps, .board { grid-template-columns: 1fr; }
-  .steps { gap: 8px; }
-  .board-column { min-height: auto; }
-  .section-heading, footer { align-items: start; flex-direction: column; gap: 4px; }
-  .search-row { flex-direction: column; align-items: start; gap: 0; }
-  footer p { margin: 4px 0; }
-}
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
-/* Account forms and the private dashboard share the homepage's visual style. */
-button, textarea { font: inherit; }
-button { cursor: pointer; }
-button.button { border: 0; }
-button:disabled { opacity: .6; cursor: wait; }
-[hidden] { display: none !important; }
-.preview-link { display: inline-block; margin: 12px 0 0 16px; font-size: 13px; }
-.auth-main { max-width: 520px; padding: 48px 0 70px; }
-.auth-main h1, .dashboard-main h1 { font-size: clamp(32px, 4vw, 44px); }
-.auth-main > p { color: var(--muted); }
-.form-panel { border: 1px solid var(--line); border-radius: 8px; background: white; padding: 28px; margin: 25px 0; }
-.form-panel label:not(:first-child), #contact-form label { margin-top: 16px; }
-.field-help { color: var(--muted); font-size: 12px; margin: 7px 0; }
-.form-message { font-size: 14px; color: #833c20; min-height: 1.6em; overflow-wrap: anywhere; }
-.dashboard-main { padding: 35px 0 70px; }
-.dashboard-toolbar { display: flex; align-items: end; gap: 20px; padding: 20px 0; border-top: 1px solid var(--line); }
-.dashboard-toolbar > div:first-child { flex: 1; }
-.dashboard-toolbar > div:nth-child(2) { width: 210px; }
-#contact-count { font-size: 13px; color: var(--muted); }
-.contacts-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
-.saved-contact { border: 1px solid var(--line); border-radius: 8px; padding: 22px; background: white; overflow-wrap: anywhere; }
-.saved-contact h2 { font-size: 22px; margin: 10px 0 4px; }
-.saved-contact p { font-size: 13px; }
-.saved-contact .saved-stage { font-size: 11px; display: inline-block; background: #e8eddf; border-radius: 15px; padding: 3px 10px; margin: 0; }
-.contact-organization { color: var(--muted); margin-top: 0; }
-.contact-notes { white-space: pre-wrap; border-top: 1px solid var(--line); padding-top: 12px; }
-.follow-up { font-weight: bold; }
-.form-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 20px; }
-.secondary-button, .danger-button { border: 1px solid #9ea9a1; border-radius: 5px; background: white; color: var(--ink); padding: 9px 16px; }
-.text-danger { border: 0; background: transparent; color: #943a2d; text-decoration: underline; padding: 9px; }
-.danger-button { background: #943a2d; color: white; border-color: #943a2d; }
-dialog { width: min(580px, 94%); max-height: 90vh; overflow-y: auto; border: 1px solid var(--line); border-radius: 10px; padding: 28px; color: var(--ink); }
-dialog::backdrop { background: #182c26a6; }
-dialog h2 { margin-top: 0; }
-textarea { display: block; width: 100%; border: 1px solid #9ea9a1; border-radius: 5px; padding: 10px; resize: vertical; }
-.form-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-@media (max-width: 900px) { .contacts-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 760px) {
-  .dashboard-toolbar { flex-direction: column; align-items: stretch; gap: 12px; }
-  .dashboard-toolbar > div:nth-child(2) { width: auto; }
+body {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 0 16px;
+  font-family: Arial, sans-serif;
+  line-height: 1.5;
+  color: #222;
+  background: #f4f6f8;
 }
-@media (max-width: 600px) {
-  .contacts-list, .form-columns { grid-template-columns: 1fr; }
-  .form-columns { gap: 0; }
-  .form-panel, dialog { padding: 20px; }
-  .preview-link { display: block; margin-left: 0; }
+
+header, footer {
+  padding: 14px 0;
+  border-bottom: 1px solid #cbd5df;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+}
+
+a {
+  color: #174c7a;
+}
+
+/* Keyboard users can skip navigation. The link appears only when focused. */
+.skip-link {
+  position: absolute;
+  top: -60px;
+  padding: 6px 12px;
+  background: white;
+}
+
+.skip-link:focus {
+  top: 8px;
+}
+
+main {
+  padding: 16px 0;
+}
+
+section {
+  margin-bottom: 24px;
+}
+
+h1, h2, h3 {
+  line-height: 1.25;
+  color: #18354d;
+}
+
+/* A light panel groups controls or related content. */
+#preview, #auth-form, #dashboard-content > div:first-child, article {
+  padding: 16px;
+  border: 1px solid #cbd5df;
+  border-radius: 6px;
+  background: white;
+}
+
+#auth-form {
+  max-width: 460px;
+}
+
+#preview h2, #auth-form label:first-child {
+  margin-top: 0;
+}
+
+/* Labels appear above their fields so the same layout fits small screens. */
+label {
+  display: block;
+  margin-top: 12px;
+  font-weight: bold;
+}
+
+input, select, textarea {
+  display: block;
+  width: 100%;
+  max-width: 420px;
+  padding: 8px;
+  border: 1px solid #8798a7;
+  border-radius: 4px;
+  color: #222;
+  background: white;
+  font: inherit;
+}
+
+button {
+  padding: 7px 12px;
+  border: 1px solid #8798a7;
+  border-radius: 4px;
+  color: #18354d;
+  background: white;
+  font: inherit;
+  cursor: pointer;
+}
+
+#add-contact, button[type="submit"] {
+  border-color: #174c7a;
+  background: #174c7a;
+  color: white;
+}
+
+form button, #add-contact {
+  margin-top: 12px;
+}
+
+article {
+  margin: 12px 0;
+  overflow-wrap: anywhere;
+}
+
+article h3, article h2 {
+  margin: 0 0 8px;
+}
+
+article p {
+  margin: 6px 0;
+}
+
+article button {
+  margin-top: 8px;
+}
+
+article button {
+  margin-right: 8px;
+}
+
+dialog {
+  width: 90%;
+  max-width: 470px;
+  border: 1px solid #8798a7;
+  border-radius: 6px;
+  padding: 20px;
+}
+
+[role="alert"] {
+  color: #982525;
+}
+
+:focus-visible {
+  outline: 2px solid #174c7a;
+  outline-offset: 2px;
+}
+
+dialog::backdrop {
+  background: rgba(0, 0, 0, 0.25);
+}
+
+.contact-notes {
+  white-space: pre-wrap;
 }

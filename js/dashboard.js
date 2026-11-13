@@ -1,6 +1,8 @@
 import { api } from './api.js';
 
+// This array holds the contacts returned by the server.
 let contacts = [];
+// The same form adds new contacts and edits existing ones.
 let editingId = null;
 let deletingId = null;
 const message = document.getElementById('dashboard-message');
@@ -14,7 +16,10 @@ const deleteDialog = document.getElementById('delete-dialog');
 const fields = ['name', 'organization', 'email', 'metAt', 'stage', 'nextActionDate', 'notes'];
 
 function handleError(error, target = message) {
-  if (error.status === 401) { window.location.assign('/login.html'); return; }
+  if (error.status === 401) {
+    window.location.assign('/login.html');
+    return;
+  }
   target.textContent = error.message;
 }
 function addText(parent, tag, text, className) {
@@ -29,10 +34,15 @@ function openContact(contact) {
   form.reset();
   document.getElementById('dialog-title').textContent = contact ? 'Edit contact' : 'Add a contact';
   document.getElementById('contact-message').textContent = '';
-  if (contact) fields.forEach(function (field) { form.elements[field].value = contact[field]; });
+  if (contact) {
+    for (const field of fields) {
+      form.elements[field].value = contact[field];
+    }
+  }
   dialog.showModal();
 }
 function renderContacts() {
+  // Search and stage filtering only change which contacts appear on screen.
   const query = search.value.trim().toLowerCase();
   const matches = contacts.filter(function (contact) {
     const searchable = (contact.name + ' ' + contact.organization + ' ' + contact.notes).toLowerCase();
@@ -46,23 +56,23 @@ function renderContacts() {
 
   matches.forEach(function (contact) {
     const card = document.createElement('article');
-    card.className = 'saved-contact';
-    addText(card, 'p', contact.stage, 'saved-stage');
     addText(card, 'h2', contact.name);
-    if (contact.organization) addText(card, 'p', contact.organization, 'contact-organization');
+    addText(card, 'p', 'Stage: ' + contact.stage);
+    if (contact.organization) addText(card, 'p', contact.organization);
     if (contact.email) addText(card, 'p', 'Email: ' + contact.email);
     if (contact.metAt) addText(card, 'p', 'Met: ' + contact.metAt);
     if (contact.notes) addText(card, 'p', contact.notes, 'contact-notes');
     // Display the stored calendar date directly to avoid timezone shifts.
-    if (contact.nextActionDate) addText(card, 'p', 'Next follow-up: ' + contact.nextActionDate, 'follow-up');
+    if (contact.nextActionDate) addText(card, 'p', 'Next follow-up: ' + contact.nextActionDate);
     const actions = document.createElement('div');
-    actions.className = 'form-actions';
-    const edit = addText(actions, 'button', 'Edit', 'secondary-button');
-    edit.type = 'button'; edit.id = 'edit-' + contact.id;
+    const edit = addText(actions, 'button', 'Edit');
+    edit.type = 'button';
+    edit.id = 'edit-' + contact.id;
     edit.setAttribute('aria-label', 'Edit ' + contact.name);
     edit.addEventListener('click', function () { openContact(contact); });
-    const remove = addText(actions, 'button', 'Delete', 'text-danger');
-    remove.type = 'button'; remove.setAttribute('aria-label', 'Delete ' + contact.name);
+    const remove = addText(actions, 'button', 'Delete');
+    remove.type = 'button';
+    remove.setAttribute('aria-label', 'Delete ' + contact.name);
     remove.addEventListener('click', function () {
       deletingId = contact.id;
       document.getElementById('delete-description').textContent = 'This will permanently remove ' + contact.name + ' from your contacts.';
@@ -82,15 +92,27 @@ document.getElementById('cancel-contact').addEventListener('click', function () 
 document.getElementById('cancel-delete').addEventListener('click', function () { deleteDialog.close(); });
 
 form.addEventListener('submit', async function (event) {
+  // Handle the form here so we can show server errors without reloading.
   event.preventDefault();
   const button = document.getElementById('save-contact');
   button.disabled = true;
   const data = {};
-  fields.forEach(function (field) { data[field] = form.elements[field].value; });
+  for (const field of fields) {
+    data[field] = form.elements[field].value;
+  }
+  const contactId = editingId;
   try {
-    const saved = await api(editingId ? '/api/contacts/' + editingId : '/api/contacts', editingId ? 'PUT' : 'POST', data);
-    if (editingId) contacts = contacts.map(function (contact) { return contact.id === editingId ? saved : contact; });
-    else contacts.push(saved);
+    let saved;
+    // PUT updates a specific contact. POST adds a contact to the list.
+    if (contactId) {
+      saved = await api('/api/contacts/' + contactId, 'PUT', data);
+      contacts = contacts.map(function (contact) {
+        return contact.id === contactId ? saved : contact;
+      });
+    } else {
+      saved = await api('/api/contacts', 'POST', data);
+      contacts.push(saved);
+    }
     dialog.close();
     renderContacts();
     message.textContent = saved.name + ' saved.';
@@ -102,10 +124,13 @@ form.addEventListener('submit', async function (event) {
 document.getElementById('confirm-delete').addEventListener('click', async function () {
   const button = document.getElementById('confirm-delete');
   button.disabled = true;
+  const contactId = deletingId;
   try {
-    await api('/api/contacts/' + deletingId, 'DELETE');
-    contacts = contacts.filter(function (contact) { return contact.id !== deletingId; });
-    deleteDialog.close(); renderContacts();
+    // Remove the card after the server confirms that deletion succeeded.
+    await api('/api/contacts/' + contactId, 'DELETE');
+    contacts = contacts.filter(function (contact) { return contact.id !== contactId; });
+    deleteDialog.close();
+    renderContacts();
     message.textContent = 'Contact deleted.';
     document.getElementById('add-contact').focus();
   } catch (error) { handleError(error, document.getElementById('delete-message')); }

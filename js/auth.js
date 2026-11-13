@@ -4,6 +4,7 @@ const form = document.getElementById('auth-form');
 const message = document.getElementById('form-message');
 const confirmPassword = document.getElementById('confirm-password');
 
+// Only the registration form has a password confirmation field.
 function checkPasswords() {
   if (confirmPassword) {
     confirmPassword.setCustomValidity(confirmPassword.value === form.elements.password.value ? '' : 'Passwords must match.');
@@ -11,6 +12,7 @@ function checkPasswords() {
 }
 form.addEventListener('input', checkPasswords);
 form.addEventListener('submit', async function (event) {
+  // Send the form as JSON and display any error on the same page.
   event.preventDefault();
   checkPasswords();
   if (!form.reportValidity()) return;
