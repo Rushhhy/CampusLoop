@@ -48,3 +48,10 @@ The due list includes open contacts whose follow-up dates are today or earlier. 
 - Storage is designed for a single process. It protects changes with a lock and replaces the JSON file after a complete write.
 
 For a simple two-account check, copy a contact's Edit URL while signed in as its owner. Log out and log in to a second account. The second account should have its own dashboard, and opening the first account's Edit URL should return “Contact not found.”
+
+## Known limitations
+
+- Data is stored in JSON files rather than a database.
+- The application is designed to run on a single server process.
+- Follow-up reminders are displayed on the dashboard but are not sent by email.
+- Contacts are private and cannot be shared between accounts.
