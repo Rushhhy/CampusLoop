@@ -1,6 +1,20 @@
 # CampusLoop
 
-CampusLoop is a private contact and follow-up tracker for university students. It uses Python 3, Flask, Jinja, bcrypt, JSON files, HTML, CSS, and vanilla JavaScript. The proposal lists Express, and the course brief allows Flask, which this implementation uses to match the class examples.
+CampusLoop is a private contact and follow-up tracker for university students.
+
+**Team member:** Rushan Kazim
+
+**Live app:** [CampusLoop on PythonAnywhere](https://rushankazim.pythonanywhere.com/)
+
+**Tech stack:** Python 3, Flask, Jinja, bcrypt, JSON files, HTML, CSS, and vanilla JavaScript.
+
+## Features
+
+- Public home page with an example contact pipeline.
+- Account registration and login with a private dashboard.
+- Add, view, edit, and delete contacts with notes and follow-up dates.
+- Search contacts as you type and move them through five stages by dragging a card or using the Edit form.
+- See open contacts whose follow-up dates are due today or overdue.
 
 ## Run locally
 
@@ -14,6 +28,8 @@ $env:CAMPUSLOOP_SECRET_KEY = (\.\.venv\Scripts\python.exe -c "import secrets; pr
 ```
 
 Open http://127.0.0.1:5000. Keep the same secret in the environment while the server is running. Generating a new secret invalidates old sessions, while accounts and contacts stay saved. The local server runs with debug mode off. For an HTTPS deployment, use a stable environment-provided key, set `CAMPUSLOOP_HTTPS=1`, and use one server process with persistent storage.
+
+See the [PythonAnywhere deployment instructions](deploy/README.md) to host the app.
 
 ## Try the workflow
 

@@ -4,4 +4,6 @@ __pycache__/
 *.py[cod]
 .env
 .env.*
+.campusloop-secret
+node_modules/
 data/
