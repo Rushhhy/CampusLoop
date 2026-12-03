@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="intro">
+    <h1>Keep track of who you meet.</h1>
+    <p>Save contacts from career fairs, classes, and campus events. Remember where you met and when to follow up.</p>
+    {% if session.get('username') %}
+        <a class="button" href="{{ url_for('dashboard') }}">Open dashboard</a>
+    {% else %}
+        <a class="button" href="{{ url_for('register') }}">Start your contact list</a>
+    {% endif %}
+</section>
+
+<section aria-labelledby="preview-title">
+    <h2 id="preview-title">Example pipeline</h2>
+    <div class="board preview">
+        <section class="column">
+            <h3>New</h3>
+            <article class="card">
+                <h4>Jamie Chen</h4>
+                <p>Met at the engineering career fair</p>
+            </article>
+        </section>
+        <section class="column">
+            <h3>Contacted</h3>
+            <article class="card">
+                <h4>Taylor Morgan</h4>
+                <p>Sent a note after the alumni panel</p>
+            </article>
+        </section>
+        <section class="column">
+            <h3>Replied</h3>
+        </section>
+        <section class="column">
+            <h3>Follow-up Due</h3>
+            <article class="card">
+                <h4>Sam Patel</h4>
+                <p>Ask about summer lab openings</p>
+            </article>
+        </section>
+        <section class="column">
+            <h3>Closed</h3>
+        </section>
+    </div>
+</section>
+{% endblock %}

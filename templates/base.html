@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}CampusLoop{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    {% block scripts %}{% endblock %}
+</head>
+<body>
+    <header class="site-header">
+        <nav class="container site-nav" aria-label="Main navigation">
+            <a class="brand" href="{{ url_for('home') }}">CampusLoop</a>
+            <div class="nav-links">
+                {% if session.get('username') %}
+                    <a href="{{ url_for('dashboard') }}">Dashboard</a>
+                    <form method="post" action="{{ url_for('logout') }}">
+                        {% include "form_token.html" %}
+                        <button class="secondary" type="submit">Log out</button>
+                    </form>
+                {% else %}
+                    <a href="{{ url_for('login') }}">Log in</a>
+                    <a class="button" href="{{ url_for('register') }}">Create account</a>
+                {% endif %}
+            </div>
+        </nav>
+    </header>
+    <main class="container">
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>

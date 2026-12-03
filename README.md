@@ -1,83 +1,34 @@
 # CampusLoop
 
-A personal networking CRM for university students, built for SOEN 287.
+CampusLoop is a private contact and follow-up tracker for university students. It uses Python 3, Flask, Jinja, bcrypt, JSON files, HTML, CSS, and vanilla JavaScript. The proposal lists Express, and the course brief allows Flask, which this implementation uses to match the class examples.
 
-## Team
+## Run locally
 
-Team member name(s): to be completed by the student.
+Open PowerShell in this folder with Python 3 installed:
 
-## Tech stack
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+$env:CAMPUSLOOP_SECRET_KEY = (\.\.venv\Scripts\python.exe -c "import secrets; print(secrets.token_hex(32))").Trim()
+.\.venv\Scripts\python.exe app.py
+```
 
-- Semantic HTML, responsive CSS, and browser JavaScript
-- Node.js back end
-- JSON file storage (no SQL database)
-- Session authentication with hashed passwords
+Open http://127.0.0.1:5000. Keep the same secret in the environment while the server is running. Generating a new secret invalidates old sessions, while accounts and contacts stay saved. The local server runs with debug mode off. For an HTTPS deployment, use a stable environment-provided key, set `CAMPUSLOOP_HTTPS=1`, and use one server process with persistent storage.
 
-## Milestone target
+## Try the workflow
 
-- Public landing page and workflow preview
-- Registration, login, logout, and a protected dashboard
-- Contact list with names, organizations, notes, stages, and follow-up dates
-- A meaningful client-side interaction such as search or stage changes
+1. View the example board on the public home page.
+2. Create an account, log in, and add a contact with a follow-up date of today. Open the dashboard to see it in the follow-up list and the pipeline.
+3. Search by name, email, meeting place, or notes. Clear the search, then drag the card to another stage. On a phone or with a keyboard, use the stage list on the Edit page.
+4. Edit the contact or expand **Delete contact** on the Edit page to remove it.
 
-Stages: New, Contacted, Replied, Follow-up Due, Closed.
+The due list includes open contacts whose follow-up dates are today or earlier. Moving a contact to Closed removes it from the due list.
 
-## Current status
+## How it works
 
-Implemented: public homepage with a fictional interactive preview; registration/login/logout; protected dashboard; per-user contact creation, listing, editing, deletion, search, and stage filtering. Contacts include organization, email, meeting context, notes, stage, and next follow-up date.
+- `app.py` handles Flask routes, server-side form validation, authorization, and JSON storage. `templates/` holds the shared page layout and forms. `static/` contains the stylesheet and dashboard script.
+- On the first successful save, Flask creates `data/campusloop.json`. It contains a `users` object keyed by username, with a bcrypt password hash for each account, and a `contacts` list. Each contact contains its ID, owner username, name, email, meeting place, notes, stage, and next-action date. Optional fields may be empty strings.
+- The dashboard uses the signed session username to select contacts. Edit, delete, and stage changes check the session username against the contact owner on the server. Jinja escapes displayed text, and POST forms include a token tied to the session.
+- Storage is designed for a single process. It protects changes with a lock and replaces the JSON file after a complete write.
 
-The dashboard uses an edit form to change stages. Drag-and-drop from the proposal is still future work. Stage labels, including Follow-up Due, are set manually; there are no scheduled reminders.
-
-## Setup and run
-
-1. Install Node.js 22 or newer.
-2. Open a terminal in this project folder.
-3. Run `npm start` (or `npm.cmd start` in PowerShell if script execution is restricted).
-4. Visit `http://localhost:3000` and create an account with fictional demo details.
-5. Stop the server with Ctrl+C.
-
-There are no third-party dependencies, so `npm install` is not needed. Open pages through the server, not by double-clicking HTML files: authentication needs HTTP requests.
-
-The server creates `data/campusloop.json` automatically. This file holds account hashes and contacts and is excluded from Git. Keep it to retain your data. Sessions are in memory, expire after eight hours, and end on server restart. Run only one server process against this data folder.
-
-Run `npm test` (or `npm.cmd test`) for automated HTTP integration checks. Tests use isolated temporary data under `tests/` and remove it afterward.
-
-### Optional configuration
-
-`PORT` changes the default port. A local example in PowerShell is `$env:PORT = '3001'; npm.cmd start`.
-
-This version is intended for a local course demo. Production mode requires an HTTPS reverse proxy, `NODE_ENV=production`, and `APP_ORIGIN` set to the exact HTTPS origin (no trailing slash). It enables Secure cookies. The Node server binds to loopback. File storage, in-memory sessions/rate limits, account recovery, and operational hardening would need further work before a public launch.
-
-## Files
-
-- `index.html`: page structure, navigation, and preview container
-- `css/styles.css`: colors, spacing, and responsive layouts
-- `js/preview.js`: fictional contact data, search, and stage changes using DOM events
-- `server.js`: HTTP routes, validation, authorization, and static file allowlist
-- `lib/auth.js`: salted password hashes and server-side sessions
-- `lib/store.js`: serialized JSON writes through a temporary file
-- `login.html`, `register.html`, `js/auth.js`: account forms and submission
-- `dashboard.html`, `js/dashboard.js`: private contact management
-- `js/api.js`: shared fetch/error handling
-- `tests/app.test.js`: account, validation, ownership, and persistence checks
-- `docs/implementation-guide.md`: code walkthrough and demo rehearsal
-
-## Security decisions
-
-- Passwords use Node's scrypt with a random salt and are never returned by the API.
-- Login uses a random HttpOnly, SameSite=Strict session cookie.
-- Mutating API requests must come from the app origin; form data must be JSON.
-- Contact owner IDs come from the session, and edits/deletes require matching ownership.
-- The server validates submitted fields, limits body size, and rate-limits registration/login.
-- User-entered content is rendered with `textContent`, with a restrictive content security policy.
-- Only explicitly listed front-end files can be served; JSON data and server source stay private.
-
-References used while implementing: [Node crypto](https://nodejs.org/api/crypto.html), [Node HTTP](https://nodejs.org/api/http.html), and [MDN cookies](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Set-Cookie).
-
-## Development
-
-Make small commits as features are implemented and verified. Never commit real contact data, account records, passwords, session files, or environment secrets.
-
-## Course submission
-
-Submit the GitHub repository URL on Moodle and give the instructor/TA access. Create a `final` tag at the final code freeze.
+For a simple two-account check, copy a contact's Edit URL while signed in as its owner. Log out and log in to a second account. The second account should have its own dashboard, and opening the first account's Edit URL should return “Contact not found.”

@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}{{ title }} | CampusLoop{% endblock %}
+
+{% block content %}
+<section class="form-panel">
+    <h1>{{ title }}</h1>
+    <p>{{ message }}</p>
+    {% if session.get('username') %}
+        <a href="{{ url_for('dashboard') }}">Return to dashboard</a>
+    {% else %}
+        <a href="{{ url_for('home') }}">Return home</a>
+    {% endif %}
+</section>
+{% endblock %}

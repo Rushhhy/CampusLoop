@@ -1,12 +1,7 @@
-node_modules/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
 .env
 .env.*
-!.env.example
-data/*.json
-data/*.tmp
-sessions/
-coverage/
-*.log
-.DS_Store
-Thumbs.db
-tests/.tmp-*/
+data/
